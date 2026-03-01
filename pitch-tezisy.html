@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Karar — Pitch Tезисы</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  @page { size: A4; margin: 0; }
+
+  body {
+    width: 210mm;
+    min-height: 297mm;
+    background: #0a0a0a;
+    color: #e8e8e8;
+    font-family: 'DM Mono', monospace;
+    padding: 12mm 14mm;
+    font-size: 11px;
+  }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px solid #1e1e1e;
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+  }
+
+  .logo-wrap h1 {
+    font-family: 'Instrument Serif', serif;
+    font-size: 36px;
+    color: #c8ff00;
+    letter-spacing: -1px;
+    line-height: 1;
+  }
+
+  .logo-wrap p {
+    font-size: 9px;
+    color: #555;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .header-right {
+    text-align: right;
+  }
+
+  .header-right .tagline {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: #aaa;
+    line-height: 1.4;
+    max-width: 220px;
+  }
+
+  .header-right .url {
+    font-size: 9px;
+    color: #444;
+    margin-top: 6px;
+    letter-spacing: 1px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .card {
+    border: 1px solid #1e1e1e;
+    padding: 12px;
+    background: #111;
+  }
+
+  .card.accent {
+    border-color: #c8ff00;
+    background: #0f120a;
+  }
+
+  .card.full { grid-column: 1 / -1; }
+
+  .card-label {
+    font-size: 8px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #555;
+    margin-bottom: 8px;
+  }
+
+  .card.accent .card-label { color: #6a8a4a; }
+
+  h2 {
+    font-family: 'Instrument Serif', serif;
+    font-size: 18px;
+    font-weight: normal;
+    margin-bottom: 6px;
+    color: #e8e8e8;
+  }
+
+  p { font-size: 10px; color: #888; line-height: 1.7; }
+
+  .big-stat {
+    font-family: 'Instrument Serif', serif;
+    font-size: 32px;
+    color: #c8ff00;
+    line-height: 1;
+  }
+
+  .stat-label { font-size: 9px; color: #555; margin-top: 3px; }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .stat-card {
+    border: 1px solid #1e1e1e;
+    padding: 10px 12px;
+    background: #111;
+    text-align: center;
+  }
+
+  ul { list-style: none; }
+
+  ul li {
+    font-size: 10px;
+    color: #888;
+    padding: 3px 0;
+    border-bottom: 1px solid #1a1a1a;
+    line-height: 1.5;
+  }
+
+  ul li::before { content: "→ "; color: #c8ff00; }
+
+  ul li:last-child { border-bottom: none; }
+
+  .lang-flags {
+    font-size: 16px;
+    letter-spacing: 3px;
+    margin-bottom: 6px;
+  }
+
+  .roadmap-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .roadmap-card {
+    border: 1px solid #1e1e1e;
+    padding: 10px;
+    background: #111;
+  }
+
+  .roadmap-q {
+    font-size: 9px;
+    color: #c8ff00;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+  }
+
+  .roadmap-card p { font-size: 9px; }
+
+  .competitors {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .comp-card {
+    border: 1px solid #1e1e1e;
+    padding: 8px;
+    text-align: center;
+  }
+
+  .comp-name { font-size: 10px; color: #888; margin-bottom: 4px; }
+  .comp-gap { font-size: 9px; color: #ff6b35; }
+
+  .highlight { color: #c8ff00; }
+
+  footer {
+    border-top: 1px solid #1e1e1e;
+    padding-top: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer p { font-size: 8px; color: #333; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-wrap">
+    <h1>Karar</h1>
+    <p>Decision Intelligence · CIS Markets</p>
+  </div>
+  <div class="header-right">
+    <p class="tagline">AI meeting assistant for 500M+ people Western tools ignore</p>
+    <p class="url">karar.ai · <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="127a777e7e7d5279736073603c737b">[email&#160;protected]</a></p>
+  </div>
+</header>
+
+<!-- Stats row -->
+<div class="stats-row">
+  <div class="stat-card">
+    <div class="big-stat">$380M</div>
+    <div class="stat-label">Serviceable Market (CIS)</div>
+  </div>
+  <div class="stat-card">
+    <div class="big-stat">8</div>
+    <div class="stat-label">CIS Languages Supported</div>
+  </div>
+  <div class="stat-card">
+    <div class="big-stat">&lt;30s</div>
+    <div class="stat-label">Meeting → Protocol</div>
+  </div>
+</div>
+
+<div class="grid">
+  <!-- Problem -->
+  <div class="card">
+    <div class="card-label">The Problem</div>
+    <h2>Decisions get lost</h2>
+    <p>Companies across CIS hold thousands of meetings weekly. Tasks are forgotten, protocols are written manually, follow-ups never happen. Existing AI tools (Otter.ai, Fireflies) don't support Russian, Kazakh, or Kyrgyz — and have zero CIS integrations.</p>
+  </div>
+
+  <!-- Solution -->
+  <div class="card accent">
+    <div class="card-label">The Solution</div>
+    <h2>Karar</h2>
+    <p><span class="highlight">Karar</span> means "decision" in 5 CIS languages. Our AI transcribes meetings in 8 regional languages, extracts tasks and decisions automatically, and generates legally-valid meeting protocols — in under 30 seconds.</p>
+    <br>
+    <div class="lang-flags">🇷🇺🇰🇿🇰🇬🇺🇿🇹🇯🇦🇿🇦🇲🇬🇪</div>
+  </div>
+
+  <!-- Why us -->
+  <div class="card">
+    <div class="card-label">Competitive Advantage</div>
+    <ul>
+      <li>Only product built specifically for CIS multilingual meetings</li>
+      <li>Integrates with 1C, Bitrix24 — tools CIS companies actually use</li>
+      <li>Generates protocols in legally-valid local formats (KZ, KG, UZ)</li>
+      <li>Data moat: proprietary CIS business language corpus over time</li>
+      <li>Insider knowledge of CIS enterprise pain points</li>
+    </ul>
+  </div>
+
+  <!-- Business model -->
+  <div class="card">
+    <div class="card-label">Business Model</div>
+    <ul>
+      <li>Starter: $8/seat/month → SMB 5–50 employees</li>
+      <li>Business: $19/seat/month → Mid-market 50–500 employees</li>
+      <li>Enterprise: from $200/company/month → 500+ employees, unlimited seats</li>
+      <li>API access for enterprise developers</li>
+    </ul>
+    <br>
+    <p style="color:#555;font-size:9px">Path to $1M ARR: 175 Business seats or 50 Enterprise contracts</p>
+  </div>
+</div>
+
+<!-- Competitors -->
+<div class="card" style="margin-bottom:10px">
+  <div class="card-label">Competitive Landscape — Why We Win</div>
+  <div class="competitors">
+    <div class="comp-card">
+      <div class="comp-name">Otter.ai</div>
+      <div class="comp-gap">No RU/KK/KY</div>
+    </div>
+    <div class="comp-card">
+      <div class="comp-name">Fireflies</div>
+      <div class="comp-gap">No 1C/Bitrix</div>
+    </div>
+    <div class="comp-card">
+      <div class="comp-name">Notion AI</div>
+      <div class="comp-gap">No CIS protocols</div>
+    </div>
+    <div class="comp-card" style="border-color:#c8ff00;background:#0f120a">
+      <div class="comp-name" style="color:#c8ff00">Karar ✓</div>
+      <div class="comp-gap" style="color:#6a8a4a">All of the above</div>
+    </div>
+  </div>
+</div>
+
+<!-- Roadmap -->
+<div class="roadmap-row">
+  <div class="roadmap-card">
+    <div class="roadmap-q">MVP · NOW</div>
+    <p>Web app · 8 languages · transcript analysis · follow-up email</p>
+  </div>
+  <div class="roadmap-card">
+    <div class="roadmap-q">Q2 2026</div>
+    <p>Live meeting bot · Bitrix24 + 1C integration · mobile app</p>
+  </div>
+  <div class="roadmap-card">
+    <div class="roadmap-q">Q3 2026</div>
+    <p>Org analytics · compliance protocols · multi-language meetings</p>
+  </div>
+  <div class="roadmap-card">
+    <div class="roadmap-q">Q4 2026</div>
+    <p>Middle East expansion (Arabic) · Series A fundraise</p>
+  </div>
+</div>
+
+<footer>
+  <p>Karar · Dive into Silicon Valley · 

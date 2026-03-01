@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Karar — Decision Intelligence</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --surface: #111111;
+    --border: #1e1e1e;
+    --accent: #c8ff00;
+    --accent2: #ff6b35;
+    --text: #e8e8e8;
+    --muted: #555;
+    --card: #131313;
+    --sidebar: #0d0d0d;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 1000; opacity: 0.4;
+  }
+
+  .layout { display: flex; min-height: 100vh; }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: 220px; background: var(--sidebar);
+    border-right: 1px solid var(--border);
+    display: flex; flex-direction: column; flex-shrink: 0;
+    position: sticky; top: 0; height: 100vh;
+  }
+
+  .sidebar-logo { padding: 28px 24px 22px; border-bottom: 1px solid var(--border); }
+
+  .logo-row { display: flex; align-items: center; gap: 10px; }
+
+  .logo-text { font-family: 'Instrument Serif', serif; font-size: 26px; color: var(--text); letter-spacing: -0.5px; }
+
+  .logo-dot {
+    width: 8px; height: 8px; background: var(--accent);
+    border-radius: 50%; flex-shrink: 0;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%,100% { opacity:1; transform:scale(1); }
+    50% { opacity:0.4; transform:scale(0.6); }
+  }
+
+  .logo-sub { font-size: 8px; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); margin-top: 5px; }
+
+  .sidebar-nav { padding: 16px 0; flex: 1; }
+
+  .nav-section { padding: 10px 24px 4px; font-size: 8px; letter-spacing: 3px; text-transform: uppercase; color: #2a2a2a; }
+
+  .nav-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 24px; font-size: 12px; color: var(--muted);
+    cursor: pointer; border-left: 2px solid transparent; transition: all 0.15s;
+  }
+  .nav-item:hover { color: var(--text); background: #111; }
+  .nav-item.active { color: var(--accent); border-left-color: var(--accent); background: #0f120a; }
+  .nav-item .ni { font-size: 13px; width: 16px; }
+
+  .sidebar-bottom { padding: 16px 24px; border-top: 1px solid var(--border); }
+
+  .plan-tag {
+    font-size: 8px; letter-spacing: 2px; text-transform: uppercase;
+    background: #0f120a; color: var(--accent); border: 1px solid #2a3a1a;
+    padding: 3px 8px; border-radius: 20px; display: inline-block; margin-bottom: 8px;
+  }
+
+  .user-name { font-size: 12px; color: var(--muted); }
+
+  /* MAIN */
+  .main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+
+  .topbar {
+    border-bottom: 1px solid var(--border); padding: 14px 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--bg); position: sticky; top: 0; z-index: 10;
+  }
+
+  .topbar-title { font-family: 'Instrument Serif', serif; font-size: 18px; font-weight: normal; }
+
+  .topbar-right { display: flex; align-items: center; gap: 10px; }
+
+  .lang-badge { font-size: 9px; letter-spacing: 1px; text-transform: uppercase; border: 1px solid var(--border); color: var(--muted); padding: 5px 12px; border-radius: 20px; }
+
+  .new-btn {
+    background: var(--accent); color: #000; border: none; padding: 8px 18px;
+    font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 500;
+    cursor: pointer; border-radius: 2px; transition: background 0.15s;
+  }
+  .new-btn:hover { background: #d4ff1a; }
+
+  .content { flex: 1; padding: 36px 40px; overflow-y: auto; }
+
+  /* HERO */
+  .hero { margin-bottom: 36px; }
+  .hero h1 { font-family: 'Instrument Serif', serif; font-size: clamp(36px,5vw,64px); line-height: 1.05; letter-spacing: -2px; margin-bottom: 14px; }
+  .hero h1 em { font-style: italic; color: var(--accent); }
+  .hero p { font-size: 13px; color: var(--muted); line-height: 1.8; max-width: 440px; }
+
+  .demo-notice { background: #0f120a; border: 1px solid #1a2a0a; border-radius: 2px; padding: 10px 16px; font-size: 11px; color: #6a8a4a; margin-bottom: 20px; display: flex; align-items: center; gap: 8px; }
+
+  .lang-section { margin-bottom: 18px; }
+  .lang-label { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; display: block; }
+  .multi-badge { font-size: 8px; letter-spacing: 1px; text-transform: uppercase; background: #1a1500; color: #c8a800; border: 1px solid #2a2500; padding: 2px 8px; border-radius: 20px; }
+  .lang-grid { display: flex; flex-wrap: wrap; gap: 7px; }
+  .lang-btn { background: var(--surface); border: 1px solid var(--border); color: var(--muted); padding: 7px 13px; font-family: 'DM Mono', monospace; font-size: 11px; cursor: pointer; border-radius: 2px; display: flex; align-items: center; gap: 5px; transition: all 0.15s; }
+  .lang-btn:hover { border-color: var(--text); color: var(--text); }
+  .lang-btn.active { border-color: var(--accent); color: var(--accent); background: #0f120a; }
+
+  .output-lang-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
+  .output-lang-btn { background: var(--surface); border: 1px solid var(--border); color: var(--muted); padding: 6px 12px; font-family: 'DM Mono', monospace; font-size: 11px; cursor: pointer; border-radius: 2px; transition: all 0.15s; }
+  .output-lang-btn:hover { border-color: var(--text); color: var(--text); }
+  .output-lang-btn.active { border-color: var(--accent2); color: var(--accent2); background: #120f0a; }
+
+  .upload-zone { border: 1px dashed var(--border); border-radius: 2px; padding: 40px; text-align: center; cursor: pointer; background: var(--surface); margin-bottom: 20px; position: relative; transition: all 0.2s; }
+  .upload-zone:hover { border-color: var(--accent); background: #0f120a; }
+  .upload-zone input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+  .upload-zone h3 { font-family: 'Instrument Serif', serif; font-size: 18px; font-weight: normal; margin: 10px 0 6px; }
+  .upload-zone p { font-size: 10px; color: var(--muted); letter-spacing: 1px; }
+  .upload-icon { font-size: 28px; }
+
+  .divider { display: flex; align-items: center; gap: 14px; color: var(--muted); font-size: 10px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 18px; }
+  .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  textarea { width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 2px; padding: 18px; color: var(--text); font-family: 'DM Mono', monospace; font-size: 12px; line-height: 1.8; resize: vertical; min-height: 150px; outline: none; transition: border-color 0.15s; margin-bottom: 16px; }
+  textarea:focus { border-color: var(--accent); }
+  textarea::placeholder { color: #333; }
+
+  .analyze-btn { width: 100%; background: var(--accent); color: #000; border: none; padding: 15px; font-family: 'DM Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 1px; cursor: pointer; border-radius: 2px; display: flex; align-items: center; justify-content: center; gap: 10px; transition: all 0.2s; }
+  .analyze-btn:hover { background: #d4ff1a; transform: translateY(-1px); }
+
+  .loading { display: none; text-align: center; padding: 80px; }
+  .loading.active { display: block; }
+  .loading-dots { display: flex; justify-content: center; gap: 6px; margin-bottom: 20px; }
+  .loading-dots span { width: 7px; height: 7px; background: var(--accent); border-radius: 50%; animation: bounce 1.2s ease-in-out infinite; }
+  .loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+  .loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes bounce { 0%,80%,100% { transform:scale(0.5); opacity:0.3; } 40% { transform:scale(1); opacity:1; } }
+  .loading p { font-size: 11px; color: var(--muted); letter-spacing: 1px; }
+
+  .results { display: none; animation: fadeIn 0.4s ease; }
+  .results.active { display: block; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+
+  .results-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+  .results-header h2 { font-family: 'Instrument Serif', serif; font-size: 26px; font-weight: normal; }
+
+  .reset-btn { background: none; border: 1px solid var(--border); color: var(--muted); padding: 7px 14px; font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; border-radius: 2px; transition: all 0.15s; }
+  .reset-btn:hover { border-color: var(--text); color: var(--text); }
+
+  .rgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .rcard { background: var(--card); border: 1px solid var(--border); border-radius: 2px; padding: 20px; }
+  .rcard.full { grid-column: 1 / -1; }
+  .rcard.green { border-top: 2px solid var(--accent); }
+  .rcard.orange { border-top: 2px solid var(--accent2); }
+  .rcard-label { font-size: 8px; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  .rcard-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  .summary-text { font-size: 14px; line-height: 1.9; }
+
+  .task-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .task-item { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; }
+  .task-num { font-size: 9px; color: var(--accent); padding-top: 2px; }
+  .task-text { font-size: 13px; margin-bottom: 5px; line-height: 1.5; }
+  .task-meta { display: flex; gap: 14px; font-size: 10px; color: var(--muted); }
+
+  .dec-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .dec-item { display: flex; gap: 10px; font-size: 13px; line-height: 1.6; padding: 8px 0; border-bottom: 1px solid var(--border); }
+  .dec-item:last-child { border-bottom: none; }
+  .dec-check { color: var(--accent); flex-shrink: 0; }
+
+  .email-preview { background: #0d0d0d; border: 1px solid var(--border); border-radius: 2px; padding: 16px; font-size: 12px; line-height: 1.9; color: #888; white-space: pre-wrap; max-height: 180px; overflow-y: auto; }
+
+  .copy-btn { background: none; border: 1px solid var(--border); color: var(--muted); padding: 6px 14px; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 1px; cursor: pointer; border-radius: 2px; margin-top: 10px; display: flex; align-items: center; gap: 6px; transition: all 0.15s; }
+  .copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  .next-val { font-family: 'Instrument Serif', serif; font-size: 20px; font-style: italic; color: var(--accent); }
+
+  /* HISTORY */
+  .section-hdr { font-size: 8px; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+  .section-hdr::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  .meetings-list { display: flex; flex-direction: column; gap: 8px; }
+  .meeting-row { background: var(--card); border: 1px solid var(--border); border-radius: 2px; padding: 14px 18px; display: flex; align-items: center; gap: 18px; cursor: pointer; transition: border-color 0.15s; }
+  .meeting-row:hover { border-color: var(--accent); }
+  .m-date { font-size: 11px; color: var(--muted); min-width: 90px; }
+  .m-title { font-size: 13px; flex: 1; }
+  .m-lang { font-size: 14px; }
+  .m-tasks { font-size: 9px; color: var(--accent); background: #0f120a; border: 1px solid #1a2a0a; padding: 2px 8px; border-radius: 20px; letter-spacing: 1px; }
+
+  /* TASKS */
+  .tasks-list { display: flex; flex-direction: column; gap: 8px; }
+  .task-row { background: var(--card); border: 1px solid var(--border); border-radius: 2px; padding: 14px 18px; display: flex; align-items: center; gap: 14px; transition: border-color 0.15s; }
+  .task-row.done-row { opacity: 0.4; }
+  .t-check { width: 16px; height: 16px; border: 1px solid var(--muted); border-radius: 2px; flex-shrink: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 10px; transition: all 0.15s; }
+  .t-check:hover { border-color: var(--accent); }
+  .t-check.done { background: var(--accent); border-color: var(--accent); color: #000; }
+  .t-body { flex: 1; }
+  .t-text { font-size: 13px; margin-bottom: 4px; }
+  .t-meta { display: flex; gap: 14px; font-size: 10px; color: var(--muted); }
+  .t-source { font-size: 9px; color: var(--muted); border: 1px solid var(--border); padding: 2px 8px; border-radius: 20px; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-row">
+        <span class="logo-text">Karar</span>
+        <div class="logo-dot"></div>
+      </div>
+      <div class="logo-sub">Decision Intelligence</div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section">Workspace</div>
+      <div class="nav-item active" onclick="goPage('analyze',this)"><span class="ni">⚡</span> Новая встреча</div>
+      <div class="nav-item" onclick="goPage('history',this)"><span class="ni">📋</span> История</div>
+      <div class="nav-item" onclick="goPage('tasks',this)"><span class="ni">✓</span> Задачи</div>
+      <div class="nav-section" style="margin-top:8px">Настройки</div>
+      <div class="nav-item"><span class="ni">🔗</span> Интеграции</div>
+      <div class="nav-item"><span class="ni">👥</span> Команда</div>
+      <div class="nav-item"><span class="ni">⚙️</span> Аккаунт</div>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="plan-tag">Business Plan</div>
+      <div class="user-name">Айгерим Б.</div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <span class="topbar-title" id="pageTitle">Новая встреча</span>
+      <div class="topbar-right">
+        <div class="lang-badge">🌍 8 языков</div>
+        <button class="new-btn" onclick="goPage('analyze',document.querySelector('.nav-item'))">+ Встреча</button>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- ANALYZE -->
+      <div id="page-analyze">
+        <div class="hero">
+          <h1>Встречи без<br><em>потерянных</em><br>решений</h1>
+          <p>AI анализирует запись встречи и автоматически извлекает задачи, решения и готовит follow-up письмо</p>
+        </div>
+
+        <div id="inputSection">
+          <div class="demo-notice">⚡ Demo режим — введи текст встречи. В продакшне загружай аудио/видео файл.</div>
+
+          <div class="lang-section">
+            <span class="lang-label">Язык встречи <span class="multi-badge">✦ мультиязычно</span></span>
+            <div class="lang-grid">
+              <button class="lang-btn active" onclick="setLang(this)">🇷🇺 Русский</button>
+              <button class="lang-btn" onclick="setLang(this)">🇰🇿 Қазақша</button>
+              <button class="lang-btn" onclick="setLang(this)">🇰🇬 Кыргызча</button>
+              <button class="lang-btn" onclick="setLang(this)">🇺🇿 O'zbekcha</button>
+              <button class="lang-btn" onclick="setLang(this)">🇹🇯 Тоҷикӣ</button>
+              <button class="lang-btn" onclick="setLang(this)">🇦🇿 Azərbaycanca</button>
+              <button class="lang-btn" onclick="setLang(this)">🇦🇲 Հայերեն</button>
+              <button class="lang-btn" onclick="setLang(this)">🇬🇪 ქართული</button>
+              <button class="lang-btn" onclick="setLang(this)">⚡ Авто</button>
+            </div>
+          </div>
+
+          <div class="output-lang-row">
+            <span class="lang-label" style="margin:0">Протокол выдать на:</span>
+            <button class="output-lang-btn active" onclick="setOutLang(this)">🇷🇺 Русский</button>
+            <button class="output-lang-btn" onclick="setOutLang(this)">🇰🇿 Қазақша</button>
+            <button class="output-lang-btn" onclick="setOutLang(this)">🇰🇬 Кыргызча</button>
+            <button class="output-lang-btn" onclick="setOutLang(this)">🇺🇿 O'zbekcha</button>
+            <button class="output-lang-btn" onclick="setOutLang(this)">🇺🇸 English</button>
+          </div>
+
+          <div class="upload-zone" onclick="document.getElementById('audioFile').click()">
+            <input type="file" id="audioFile" accept="audio/*,video/*" style="display:none" onchange="onFileSelected(this)">
+            <div class="upload-icon">🎙</div>
+            <h3 id="uploadLabel">Загрузи запись встречи</h3>
+            <p>mp3 · mp4 · wav · m4a · webm</p>
+          </div>
+
+          <div class="divider">или вставь текст транскрипта</div>
+
+          <textarea id="transcriptInput" placeholder="Иван: Начнём встречу. Обсуждаем запуск продукта.
+Мария: Предлагаю перенести дедлайн на 15 марта — команда не успевает.
+Иван: Принято. Мария, обнови лендинг до 10 марта.
+Алексей: Займусь тестированием, закончу к 12 марта.
+Иван: Следующая встреча — 13 марта в 10:00."></textarea>
+
+          <button class="analyze-btn" onclick="analyze()">Анализировать встречу →</button>
+        </div>
+
+        <div class="loading" id="loading">
+          <div class="loading-dots"><span></span><span></span><span></span></div>
+          <p>AI анализирует встречу...</p>
+        </div>
+
+        <div class="results" id="results">
+          <div class="results-header">
+            <h2>Протокол встречи</h2>
+            <button class="reset-btn" onclick="resetForm()">← Новая встреча</button>
+          </div>
+          <div class="rgrid">
+            <div class="rcard full green"><div class="rcard-label">Резюме</div><p class="summary-text" id="rSum"></p></div>
+            <div class="rcard"><div class="rcard-label">Задачи</div><ul class="task-list" id="rTasks"></ul></div>
+            <div class="rcard"><div class="rcard-label">Принятые решения</div><ul class="dec-list" id="rDecs"></ul></div>
+            <div class="rcard full orange"><div class="rcard-label">Follow-up письмо</div><div class="email-preview" id="rEmail"></div><button class="copy-btn" onclick="copyEmail()">📋 Скопировать письмо</button></div>
+            <div class="rcard"><div class="rcard-label">Следующая встреча</div><p class="next-val" id="rNext"></p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HISTORY -->
+      <div id="page-history" style="display:none">
+        <div class="section-hdr">Последние встречи</div>
+        <div class="meetings-list">
+          <div class="meeting-row"><div class="m-date">26 фев 2026</div><div class="m-title">Запуск нового продукта — Q1</div><div class="m-lang">🇷🇺</div><div class="m-tasks">4 задачи</div></div>
+          <div class="meeting-row"><div class="m-date">24 фев 2026</div><div class="m-title">Совет директоров — февраль</div><div class="m-lang">🇷🇺</div><div class="m-tasks">7 задач</div></div>
+          <div class="meeting-row"><div class="m-date">21 фев 2026</div><div class="m-title">Кеңешме: маркетинг стратегиясы</div><div class="m-lang">🇰🇬</div><div class="m-tasks">3 задачи</div></div>
+          <div class="meeting-row"><div class="m-date">18 фев 2026</div><div class="m-title">Procurement review — Q4 итоги</div><div class="m-lang">🇰🇿</div><div class="m-tasks">5 задач</div></div>
+          <div class="meeting-row"><div class="m-date">14 фев 2026</div><div class="m-title">Tech sync — backend команда</div><div class="m-lang">🇷🇺</div><div class="m-tasks">6 задач</div></div>
+          <div class="meeting-row"><div class="m-date">10 фев 2026</div><div class="m-title">Müştəri görüşü — Bakı ofisi</div><div class="m-lang">🇦🇿</div><div class="m-tasks">2 задачи</div></div>
+        </div>
+      </div>
+
+      <!-- TASKS -->
+      <div id="page-tasks" style="display:none">
+        <div class="section-hdr">Открытые задачи</div>
+        <div class="tasks-list">
+          <div class="task-row" id="tr1"><div class="t-check" onclick="toggleTask('tr1',this)"></div><div class="t-body"><div class="t-text">Обновить лендинг и маркетинговые материалы</div><div class="t-meta"><span>👤 Мария</span><span>📅 10 марта</span></div></div><div class="t-source">Запуск продукта</div></div>
+          <div class="task-row" id="tr2"><div class="t-check" onclick="toggleTask('tr2',this)"></div><div class="t-body"><div class="t-text">Провести техническое тестирование продукта</div><div class="t-meta"><span>👤 Алексей</span><span>📅 12 марта</span></div></div><div class="t-source">Запуск продукта</div></div>
+          <div class="task-row" id="tr3"><div class="t-check" onclick="toggleTask('tr3',this)"></div><div class="t-body"><div class="t-text">Подготовить финансовый отчёт Q4 для СД</div><div class="t-meta"><span>👤 Айгерим</span><span>📅 28 фев</span></div></div><div class="t-source">Совет директоров</div></div>
+          <div class="task-row" id="tr4"><div class="t-check" onclick="toggleTask('tr4',this)"></div><div class="t-body"><div class="t-text">Согласовать бюджет с финансовым отделом</div><div class="t-meta"><span>👤 Данияр</span><span>📅 5 марта</span></div></div><div class="t-source">Procurement review</div></div>
+          <div class="task-row done-row" id="tr5"><div class="t-check done" onclick="toggleTask('tr5',this)">✓</div><div class="t-body"><div class="t-text" style="text-decoration:line-through">Отправить договор партнёру в Алматы</div><div class="t-meta"><span>👤 Данияр</span><span>📅 20 фев</span></div></div><div class="t-source">Procurement review</div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  const titles = { analyze:'Новая встреча', history:'История встреч', tasks:'Задачи' };
+
+  function goPage(name, el) {
+    document.querySelectorAll('[id^="page-"]').forEach(p => p.style.display='none');
+    document.getElementById('page-'+name).style.display='block';
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    if (el) el.classList.add('active');
+    document.getElementById('pageTitle').textContent = titles[name] || name;
+  }
+
+  function setLang(btn) {
+    btn.closest('.lang-grid').querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  function setOutLang(btn) {
+    btn.closest('.output-lang-row').querySelectorAll('.output-lang-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  let selectedAudioFile = null;
+
+  function onFileSelected(input) {
+    if (input.files && input.files[0]) {
+      selectedAudioFile = input.files[0];
+      document.getElementById('uploadLabel').textContent = '✓ ' + selectedAudioFile.name;
+    }
+  }
+
+  async function analyze() {
+    const text = document.getElementById('transcriptInput').value.trim();
+    const hasAudio = selectedAudioFile !== null;
+
+    if (!text && !hasAudio) {
+      alert('Загрузи аудио файл или вставь текст встречи');
+      return;
+    }
+
+    document.getElementById('inputSection').style.display = 'none';
+    document.getElementById('loading').classList.add('active');
+    document.querySelector('.loading p').textContent = hasAudio
+      ? 'Транскрибируем аудио...'
+      : 'AI анализирует встречу...';
+
+    try {
+      let data;
+
+      if (hasAudio) {
+        // Аудио → /analyze
+        const formData = new FormData();
+        formData.append('file', selectedAudioFile);
+        const response = await fetch('http://localhost:8000/analyze', {
+          method: 'POST',
+          body: formData
+        });
+        if (!response.ok) throw new Error(await response.text());
+        data = await response.json();
+      } else {
+        // Текст → /analyze-text
+        const response = await fetch('http://localhost:8000/analyze-text', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ transcript: text })
+        });
+        if (!response.ok) throw new Error(await response.text());
+        data = await response.json();
+      }
+
+      document.getElementById('loading').classList.remove('active');
+      showResults(data);
+
+    } catch(e) {
+      document.getElementById('loading').classList.remove('active');
+      document.getElementById('inputSection').style.display = 'block';
+      alert('Ошибка: убедись что бэкенд запущен на localhost:8000\n\n' + e.message);
+    }
+  }
+
+  function showResults(data) {
+    document.getElementById('rSum').textContent = data.summary;
+    const tl = document.getElementById('rTasks');
+    tl.innerHTML = '';
+    data.tasks.forEach((t,i) => {
+      tl.innerHTML += `<li class="task-item"><span class="task-num">${String(i+1).padStart(2,'0')}</span><div><div class="task-text">${t.task}</div><div class="task-meta"><span>👤 ${t.responsible}</span><span>📅 ${t.deadline}</span></div></div></li>`;
+    });
+    const dl = document.getElementById('rDecs');
+    dl.innerHTML = '';
+    data.decisions.forEach(d => {
+      dl.innerHTML += `<li class="dec-item"><span class="dec-check">✓</span>${d}</li>`;
+    });
+    document.getElementById('rEmail').textContent = data.follow_up_email;
+    document.getElementById('rNext').textContent = data.next_meeting;
+    document.getElementById('results').classList.add('active');
+  }
+
+  function resetForm() {
+    document.getElementById('results').classList.remove('active');
+    document.getElementById('inputSection').style.display = 'block';
+  }
+
+  function copyEmail() {
+    navigator.clipboard.writeText(document.getElementById('rEmail').textContent);
+    const btn = document.querySelector('.copy-btn');
+    btn.textContent = '✓ Скопировано!';
+    setTimeout(() => btn.innerHTML = '📋 Скопировать письмо', 2000);
+  }
+
+  function toggleTask(id, btn) {
+    btn.classList.toggle('done');
+    btn.textContent = btn.classList.contains('done') ? '✓' : '';
+    document.getElementById(id).classList.toggle('done-row');
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<svg width="900" height="620" viewBox="0 0 900 620" xmlns="http://www.w3.org/2000/svg" font-family="'Courier New', monospace">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0a0a0a"/>
+      <stop offset="100%" style="stop-color:#111111"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#c8ff00;stop-opacity:0.15"/>
+      <stop offset="100%" style="stop-color:#c8ff00;stop-opacity:0.05"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#c8ff00" opacity="0.7"/>
+    </marker>
+    <marker id="arrowGray" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#444"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="900" height="620" fill="url(#bgGrad)"/>
+
+  <!-- Grain texture simulation -->
+  <rect width="900" height="620" fill="none" stroke="#1a1a1a" stroke-width="0.5" opacity="0.3"/>
+
+  <!-- Title -->
+  <text x="450" y="42" text-anchor="middle" fill="#c8ff00" font-size="22" font-weight="bold" filter="url(#glow)">KARAR</text>
+  <text x="450" y="62" text-anchor="middle" fill="#555" font-size="11" letter-spacing="4">ARCHITECTURE · v1.0</text>
+  <line x1="200" y1="74" x2="700" y2="74" stroke="#1e1e1e" stroke-width="1"/>
+
+  <!-- ═══════════════════════════════ -->
+  <!-- ROW 1: INPUT SOURCES -->
+  <!-- ═══════════════════════════════ -->
+  <text x="450" y="100" text-anchor="middle" fill="#333" font-size="9" letter-spacing="3">INPUT</text>
+
+  <!-- Audio/Video box -->
+  <rect x="80" y="110" width="160" height="60" rx="2" fill="#131313" stroke="#1e1e1e" stroke-width="1"/>
+  <rect x="80" y="110" width="160" height="3" rx="1" fill="#c8ff00" opacity="0.6"/>
+  <text x="160" y="136" text-anchor="middle" fill="#e8e8e8" font-size="12">🎙 Audio / Video</text>
+  <text x="160" y="153" text-anchor="middle" fill="#555" font-size="10">mp3 · mp4 · wav · m4a</text>
+
+  <!-- Text input box -->
+  <rect x="280" y="110" width="160" height="60" rx="2" fill="#131313" stroke="#1e1e1e" stroke-width="1"/>
+  <rect x="280" y="110" width="160" height="3" rx="1" fill="#c8ff00" opacity="0.6"/>
+  <text x="360" y="136" text-anchor="middle" fill="#e8e8e8" font-size="12">📝 Text Transcript</text>
+  <text x="360" y="153" text-anchor="middle" fill="#555" font-size="10">direct paste</text>
+
+  <!-- Live meeting box -->
+  <rect x="480" y="110" width="160" height="60" rx="2" fill="#131313" stroke="#1e1e1e" stroke-width="1"/>
+  <rect x="480" y="110" width="160" height="3" rx="1" fill="#555" opacity="0.8"/>
+  <text x="560" y="136" text-anchor="middle" fill="#e8e8e8" font-size="12">🔴 Live Meeting</text>
+  <text x="560" y="153" text-anchor="middle" fill="#555" font-size="10">Zoom · Teams · Meet</text>
+  <rect x="590" y="113" width="44" height="16" rx="8" fill="#1a1200" stroke="#2a2000"/>
+  <text x="612" y="125" text-anchor="middle" fill="#c8a800" font-size="8">ROADMAP</text>
+
+  <!-- Language flags row -->
+  <rect x="680" y="110" width="150" height="60" rx="2" fill="url(#accentGrad)" stroke="#c8ff00" stroke-width="1" opacity="0.8"/>
+  <text x="755" y="130" text-anchor="middle" fill="#c8ff00" font-size="10" letter-spacing="1">8 LANGUAGES</text>
+  <text x="755" y="148" text-anchor="middle" fill="#888" font-size="10">🇷🇺🇰🇿🇰🇬🇺🇿🇹🇯🇦🇿🇦🇲🇬🇪</text>
+  <text x="755" y="163" text-anchor="middle" fill="#555" font-size="9">+ auto-detect</text>
+
+  <!-- ═══════════════════════════════ -->
+  <!-- ARROWS DOWN -->
+  <!-- ═══════════════════════════════ -->
+  <line x1="160" y1="170" x2="160" y2="215" stroke="#c8ff00" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.5" marker-end="url(#arrow)"/>
+  <line x1="360" y1="170" x2="290" y2="215" stroke="#c8ff00" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.5" marker-end="url(#arrow)"/>
+  <line x1="560" y1="170" x2="420" y2="215" stroke="#444" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrowGray)"/>
+
+  <!-- ═══════════════════════════════ -->
+  <!-- ROW 2: WHISPER -->
+  <!-- ═══════════════════════════════ -->
+  <rect x="80" y="220" width="360" height="60" rx="2" fill="#0f120a" stroke="#c8ff00" stroke-width="1.5"/>
+  <text x="260" y="245" text-anchor="middle" fill="#c8ff00" font-size="13" font-weight="bold">OpenAI Whisper API</text>
+  <text x="260" y="265" text-anchor="middle" fill="#6a8a4a" font-size="10">Speech-to-Text · Language Auto-Detection · 99 languages</text>
+
+  <line x1="260" y1="280" x2="260" y2="320" stroke="#c8ff00" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.5" marker-end="url(#arrow)"/>
+
+  <!-- ═══════════════════════════════ -->
+  <!-- ROW 3: CLAUDE -->
+  <!-- ═══════════════════════════════ -->
+  <rect x="80" y="325" width="360" height="70" rx="2" fill="#0f120a" stroke="#c8ff00" stroke-width="1.5"/>
+  <text x="260" y="350" text-anchor="middle" fill="#c8ff00" font-size="13" font-weight="bold">Anthropic Claude API</text>
+  <text x="260" y="368" text-anchor="middle" fill="#6a8a4a" font-size="10">Structured Extraction · Summarization</text>
+  <text x="260" y="384" text-anchor="middle" fill="#6a8a4a" font-size="10">Multilingual Output · Follow-up Generation</text>
+
+  <line x1="260" y1="395" x2="260" y2="430" stroke="#c8ff00" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.5" marker-end="url(#arrow)"/>
+
+  <!-- ═══════════════════════════════ -->
+  <!-- ROW 4: BACKEND -->
+  <!-- ═══════════════════════════════ -->
+  <rect x="80" y="435" width="360" height="55" rx="2" fill="#131313" stroke="#1e1e1e" stroke-width="1"/>
+  <rect x="80" y="435" width="360" height="3" rx="1" fill="#ff6b35" opacity="0.8"/>
+  <text x="260" y="458" text-anchor="middle" fill="#e8e8e8" font-size="12" font-weight="bold">FastAPI Backend · Python</text>
+  <text x="260" y="476" text-anchor="middle" fill="#555" font-size="10">/analyze · /analyze-text · /health · REST API</text>
+
+  <!-- ═══════════════════════════════ -->
+  <!-- OUTPUT BOXES -->
+  <!-- ═══════════════════════════════ -->
+  <text x="450" y="520" text-anchor="middle" fill="#333" font-size="9" letter-spacing="3">OUTPUT · INTEGRATIONS</text>
+
+  <!-- Web App -->
+  <line x1="140" y1="490" x2="120" y2="530" stroke="#444" stroke-width="1" marker-end="url(#arrowGray)"/>
+  <rect x="60" y="535" width="120" height="55" rx="2" fill="#131313" stroke="#1e1e1e"/>
+  <text x="120" y="557" text-anchor="middle" fill="#e8e8e8" font-size="11">🌐 Web App</text>
+  <text x="120" y="573" text-anchor="middle" fill="#555" font-size="9">React · Lovable</text>
+  <text x="120" y="585" text-anchor="middle" fill="#555" font-size="9">karar.ai</text>
+
+  <!-- Email -->
+  <line x1="200" y1="490" x2="215" y2="530" stroke="#444" stroke-width="1" marker-end="url(#arrowGray)"/>
+  <rect x="195" y="535" width="120" height="55" rx="2" fill="#131313" stroke="#1e1e1e"/>
+  <text x="255" y="557" text-anchor="middle" fill="#e8e8e8" font-size="11">📧 Email</text>
+  <text x="255" y="573" text-anchor="middle" fill="#555" font-size="9">Follow-up auto</text>
+  <text x="255" y="585" text-anchor="middle" fill="#555" font-size="9">SMTP · SendGrid</text>
+
+  <!-- Bitrix/1C -->
+  <line x1="310" y1="490" x2="355" y2="530" stroke="#444" stroke-width="1" marker-end="url(#arrowGray)"/>
+  <rect x="330" y="535" width="120" height="55" rx="2" fill="#1a1200" stroke="#2a2000"/>
+  <text x="390" y="557" text-anchor="middle" fill="#c8a800" font-size="11">🔗 Integrations</text>
+  <text x="390" y="573" text-anchor="middle" fill="#666" font-size="9">Bitrix24 · 1C · Jira</text>
+  <text x="390" y="585" text-anchor="middle" fill="#555" font-size="8">ROADMAP Q2</text>
+
+  <!-- ═══════════════════════════════ -->
+  <!-- RIGHT SIDE: DATA FLOW -->
+  <!-- ═══════════════════════════════ -->
+  <rect x="510" y="220" width="340" height="370" rx="2" fill="#0d0d0d" stroke="#1e1e1e" stroke-width="1"/>
+  <rect x="510" y="220" width="340" height="3" rx="1" fill="#ff6b35" opacity="0.6"/>
+  <text x="680" y="244" text-anchor="middle" fill="#ff6b35" font-size="11" letter-spacing="2">DATA FLOW</text>
+
+  <!-- Step by step -->
+  <text x="530" y="272" fill="#c8ff00" font-size="10">01</text>
+  <text x="555" y="272" fill="#888" font-size="10">Audio uploaded → Whisper detects language</text>
+  <line x1="530" y1="278" x2="840" y2="278" stroke="#1e1e1e" stroke-width="0.5"/>
+
+  <text x="530" y="306" fill="#c8ff00" font-size="10">02</text>
+  <text x="555" y="306" fill="#888" font-size="10">Transcript generated in source language</text>
+  <line x1="530" y1="312" x2="840" y2="312" stroke="#1e1e1e" stroke-width="0.5"/>
+
+  <text x="530" y="340" fill="#c8ff00" font-size="10">03</text>
+  <text x="555" y="340" fill="#888" font-size="10">Claude extracts: decisions, tasks, owners</text>
+  <line x1="530" y1="346" x2="840" y2="346" stroke="#1e1e1e" stroke-width="0.5"/>
+
+  <text x="530" y="374" fill="#c8ff00" font-size="10">04</text>
+  <text x="555" y="374" fill="#888" font-size="10">Output generated in selected language</text>
+  <line x1="530" y1="380" x2="840" y2="380" stroke="#1e1e1e" stroke-width="0.5"/>
+
+  <text x="530" y="408" fill="#c8ff00" font-size="10">05</text>
+  <text x="555" y="408" fill="#888" font-size="10">Protocol + follow-up email ready &lt;30 sec</text>
+  <line x1="530" y1="414" x2="840" y2="414" stroke="#1e1e1e" stroke-width="0.5"/>
+
+  <!-- JSON output sample -->
+  <rect x="525" y="424" width="310" height="120" rx="2" fill="#0a0a0a" stroke="#1a1a1a"/>
+  <text x="540" y="442" fill="#555" font-size="9">// Structured JSON output</text>
+  <text x="540" y="458" fill="#6a8a4a" font-size="9">{</text>
+  <text x="550" y="472" fill="#6a8a4a" font-size="9">  "summary": "...",</text>
+  <text x="550" y="486" fill="#6a8a4a" font-size="9">  "decisions": [...],</text>
+  <text x="550" y="500" fill="#6a8a4a" font-size="9">  "tasks": [{"owner": "...", "deadline": "..."}],</text>
+  <text x="550" y="514" fill="#6a8a4a" font-size="9">  "follow_up_email": "..."</text>
+  <text x="540" y="528" fill="#6a8a4a" font-size="9">}</text>
+
+  <!-- Footer -->
+  <line x1="40" y1="604" x2="860" y2="604" stroke="#1e1e1e" stroke-width="1"/>
+  <text x="450" y="617" text-anchor="middle" fill="#333" font-size="9" letter-spacing="2">KARAR.AI · DECISION INTELLIGENCE FOR CIS MARKETS · 2026</text>
+</svg>
